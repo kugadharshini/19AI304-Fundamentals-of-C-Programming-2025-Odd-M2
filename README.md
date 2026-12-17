@@ -56,7 +56,57 @@
 ### Step 11:
   Stop
 # Program:
+#include <stdio.h>
+#include <math.h>
+
+#define EPSILON 1e-6
+
+int main() {
+    double m1, m2, m3, average;
+    char grade;
+
+    printf("Enter marks for three subjects (0 to 100): ");
+    if (scanf("%lf %lf %lf", &m1, &m2, &m3) != 3) {
+        printf("Invalid input. Please enter numeric values.\n");
+        return 1;
+    }
+
+    if (m1 < -EPSILON || m1 > 100.0 + EPSILON ||
+        m2 < -EPSILON || m2 > 100.0 + EPSILON ||
+        m3 < -EPSILON || m3 > 100.0 + EPSILON) {
+        printf("Error: Marks must be between 0 and 100.\n");
+        return 1;
+    }
+
+    average = (m1 + m2 + m3) / 3.0;
+
+    if (average >= 90.0 - EPSILON) {
+        grade = 'A';
+    } else {
+        if (average >= 80.0 - EPSILON) {
+            grade = 'B';
+        } else {
+            if (average >= 70.0 - EPSILON) {
+                grade = 'C';
+            } else {
+                if (average >= 60.0 - EPSILON) {
+                    grade = 'D';
+                } else {
+                    grade = 'F';
+                }
+            }
+        }
+    }
+
+    printf("\nAverage Marks: %.2f\n", average);
+    printf("Final Grade: %c\n", grade);
+
+    return 0;
+}
+
 # Output:
+<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/c501088e-c0ee-4102-ac14-f6a37d074973" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -88,7 +138,21 @@ Thus, the program was implemented and executed successfully, and the required ou
   Stop
 
 # Program:
+#include <stdio.h>
+
+int main() {
+    int num = 15, i;
+
+    for (i = 1; i <= 10; i++) {
+        printf("%d x %d = %d\n", num, i, num * i);
+    }
+
+    return 0;
+}
+
 # Output:
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/0a69581b-d32a-4de2-8957-74d52a15701d" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -131,7 +195,41 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 7:   
   Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    int num, i = 2, isPrime = 1;
+
+    printf("Enter a positive integer: ");
+    if (scanf("%d", &num) != 1) {
+        printf("Invalid input.\n");
+        return 1;
+    }
+
+    if (num <= 1) {
+        isPrime = 0;
+    } else {
+        while (i <= num / 2) {
+            if (num % i == 0) {
+                isPrime = 0;
+                break;
+            }
+            i++;
+        }
+    }
+
+    if (isPrime == 1) {
+        printf("%d is a prime number.\n", num);
+    } else {
+        printf("%d is not a prime number.\n", num);
+    }
+
+    return 0;
+}
+
 # Output:
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/5a37a1d6-903c-4161-9c12-432373730c20" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -179,7 +277,31 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8:   
   Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    int n, i, j, num = 1;
+
+    printf("Enter the number of rows (n): ");
+    if (scanf("%d", &n) != 1 || n <= 0) {
+        printf("Invalid input.\n");
+        return 1;
+    }
+
+    for (i = 1; i <= n; i++) {
+        for (j = 1; j <= i; j++) {
+            printf("%d ", num);
+            num++;
+        }
+        printf("\n");
+    }
+
+    return 0;
+}
+
 # Output:
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/60ff89a3-87ce-4c8e-a200-2343e466f645" />
+
 # Result: 
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
